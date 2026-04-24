@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elixir — Cocteles del Mundo</title>
+  <meta name="description" content="Descubre y explora los mejores cocteles del mundo" />
+  <meta name="theme-color" content="#0d0a06" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-mark">✦</span>
+          <span class="logo-text">Elixir</span>
+        </div>
+        <nav class="nav">
+          <button class="nav-btn active" data-view="home">Inicio</button>
+          <button class="nav-btn" data-view="search">Buscar</button>
+          <button class="nav-btn" data-view="favorites">Favoritos</button>
+          <button class="nav-btn" data-view="random">Aleatório</button>
+        </nav>
+        <div class="header-grain"></div>
+      </div>
+    </header>
+
+    <!-- Home View -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-content">
+          <p class="hero-tag">La Colección</p>
+          <h1 class="hero-title">El Arte del<br/><em>Coctel</em></h1>
+          <p class="hero-sub">Miles de recetas destiladas en una sola experiencia</p>
+          <button class="btn-primary" onclick="loadRandomFeatured()">Explorar ahora</button>
+        </div>
+        <div class="hero-visual">
+          <div class="glass-anim">
+            <div class="glass-body"></div>
+            <div class="glass-liquid"></div>
+            <div class="glass-bubbles">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">Categorías</h2>
+        <div class="divider"></div>
+      </div>
+      <div id="categories-grid" class="categories-grid"></div>
+
+      <div class="section-header">
+        <h2 class="section-title">Destacados</h2>
+        <div class="divider"></div>
+      </div>
+      <div id="featured-grid" class="cocktails-grid"></div>
+    </section>
+
+    <!-- Search View -->
+    <section id="view-search" class="view">
+      <div class="search-hero">
+        <h2 class="page-title">Buscar <em>Cocteles</em></h2>
+        <div class="search-bar">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="search-input" placeholder="Gin Tonic, Margarita, Mojito..." />
+          <button id="search-btn">Buscar</button>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Filtrar por:</span>
+          <button class="filter-chip active" data-filter="name">Nombre</button>
+          <button class="filter-chip" data-filter="ingredient">Ingrediente</button>
+        </div>
+      </div>
+      <div id="search-results" class="cocktails-grid"></div>
+      <div id="search-empty" class="empty-state hidden">
+        <p class="empty-icon">◎</p>
+        <p>Sin resultados. Intenta otro nombre.</p>
+      </div>
+    </section>
+
+    <!-- Favorites View -->
+    <section id="view-favorites" class="view">
+      <div class="page-header">
+        <h2 class="page-title">Mis <em>Favoritos</em></h2>
+        <p class="page-sub">Tu colección personal de cocteles</p>
+      </div>
+      <div id="favorites-grid" class="cocktails-grid"></div>
+      <div id="favorites-empty" class="empty-state hidden">
+        <p class="empty-icon">♡</p>
+        <p>Aún no tienes favoritos.<br/>Explora y guarda los que te gusten.</p>
+      </div>
+    </section>
+
+    <!-- Random View -->
+    <section id="view-random" class="view">
+      <div class="page-header">
+        <h2 class="page-title">Coctel <em>Sorpresa</em></h2>
+        <p class="page-sub">Deja que el azar elija por ti</p>
+        <button class="btn-primary" onclick="loadRandom()">Nueva sorpresa</button>
+      </div>
+      <div id="random-result"></div>
+    </section>
+
+    <!-- Detail Modal -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-backdrop" onclick="closeModal()"></div>
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div id="modal-inner"></div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('SW registrado:', reg.scope))
+          .catch(err => console.warn('SW error:', err));
+      });
+    }
+    // Handle URL params for shortcuts
+    const params = new URLSearchParams(location.search);
+    const viewParam = params.get('view');
+    if (viewParam) {
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => switchView(viewParam), 150);
+      });
+    }
+  </script>
+</body>
+</html>
